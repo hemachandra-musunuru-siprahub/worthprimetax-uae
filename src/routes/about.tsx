@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { pageHead } from "@/lib/seo";
 import { useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useFounders } from "@/i18n/content";
 import { Section, SectionLabel } from "@/components/site/primitives";
 import {
@@ -15,7 +15,7 @@ import {
 import { cn } from "@/lib/utils";
 import advisersImage from "@/assets/worthprime-advisers-blue.webp";
 import { FOUNDER_PHOTOS } from "@/components/site/founderPhotos";
-import aboutHeroImage from "@/assets/about hero.png";
+import aboutHeroImage from "@/assets/about-hero-office.webp";
 import aboutHeroMobileImage from "@/assets/about-hero-mobile.webp";
 import { ServiceMarquee } from "@/components/site/ServiceMarquee";
 
@@ -26,16 +26,12 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-// The hero photo's chevron: rounded point on the start side, matching notch on the end side. The
-// RTL path is the same shape mirrored (x becomes 1 - x), so the photo itself is never flipped.
-const HERO_SHAPE = {
-  ltr: "M0.18,0 L0.84,0 L0.752,0.2 Q0.73,0.25 0.748,0.3 L1,1 L0.35,1 L0.023,0.3 Q0,0.25 0.036,0.2 Z",
-  rtl: "M0.82,0 L0.16,0 L0.248,0.2 Q0.27,0.25 0.252,0.3 L0,1 L0.65,1 L0.977,0.3 Q1,0.25 0.964,0.2 Z",
-};
-
 function AboutPage() {
-  const { t, i18n } = useTranslation();
-  const dir = i18n.dir();
+  const { t } = useTranslation();
+  const story = t("about.storyBody");
+  const split = story.indexOf(". ");
+  const storyParagraphs =
+    split === -1 ? [story] : [story.slice(0, split + 1), story.slice(split + 2)];
   return (
     <>
       {/* Skip the layout's nav spacer so the photo runs up behind the transparent bar. */}
@@ -60,13 +56,22 @@ function AboutPage() {
           height={1536}
           className="absolute inset-0 -z-20 hidden size-full object-cover object-[right_top] max-sm:block rtl:-scale-x-100"
         />
-        <svg width="0" height="0" className="absolute" aria-hidden>
-          <clipPath id="about-hero-shape" clipPathUnits="objectBoundingBox">
-            <path d={HERO_SHAPE[dir === "rtl" ? "rtl" : "ltr"]} />
-          </clipPath>
-        </svg>
-        <div className="mx-auto grid max-w-[1440px] items-center gap-8 max-sm:gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-0">
-          <div className="px-5 pt-24 pb-10 sm:px-8 lg:ps-[max(2rem,calc((100vw-1200px)/2))] lg:pt-28 lg:pb-16">
+        {/* sm and up: the office photo fills the hero. Its own left side already fades to white, and a
+            light wash from the start side keeps the copy readable on narrower screens. */}
+        <img
+          src={aboutHeroImage}
+          alt={t("about.heroImageAlt")}
+          width={1672}
+          height={941}
+          fetchPriority="high"
+          className="absolute inset-y-0 end-0 -z-20 h-full w-full object-cover object-[right_center] max-sm:hidden rtl:-scale-x-100"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-linear-to-r from-background/90 from-25% via-background/60 via-45% to-background/0 to-65% max-sm:hidden rtl:bg-linear-to-l lg:from-background/60 lg:via-background/20"
+        />
+        <div className="mx-auto max-w-[1440px]">
+          <div className="max-w-[44rem] px-5 pt-24 pb-10 sm:px-8 sm:pt-32 sm:pb-24 lg:ps-[max(2rem,calc((100vw-1200px)/2))] lg:pt-40 lg:pb-32">
             <h1
               className={cn(
                 "text-[clamp(2.3rem,3.9vw,3.6rem)] max-sm:text-[1.95rem] max-sm:leading-[1.05]",
@@ -80,9 +85,18 @@ function AboutPage() {
               className="mt-5 hidden h-0.5 w-12 rounded-full bg-brand-secondary/60 max-sm:block"
               aria-hidden
             />
-            <p className="mt-6 max-w-xl leading-relaxed max-sm:mt-4 max-sm:text-[0.875rem] max-sm:text-foreground/80">
-              {t("about.storyBody")}
-            </p>
+            {/* The story reads as two paragraphs: the opening sentence, then the rest. */}
+            {storyParagraphs.map((p, i) => (
+              <p
+                key={p}
+                className={cn(
+                  "max-w-xl leading-relaxed max-sm:text-[0.875rem] max-sm:text-foreground/80 sm:text-lg",
+                  i === 0 ? "mt-6 max-sm:mt-4" : "mt-4",
+                )}
+              >
+                {p}
+              </p>
+            ))}
             {/* Phones only: the same two buttons as the home hero, in one row. */}
             <div className="mt-6 hidden gap-2 max-sm:flex">
               <Link
@@ -104,13 +118,6 @@ function AboutPage() {
               </Link>
             </div>
           </div>
-          <img
-            src={aboutHeroImage}
-            alt={t("about.heroImageAlt")}
-            width={1672}
-            height={941}
-            className="aspect-[4/3] h-full w-full object-cover object-[60%_center] [clip-path:url(#about-hero-shape)] max-sm:hidden lg:aspect-auto lg:min-h-[560px]"
-          />
         </div>
       </section>
 
@@ -122,48 +129,35 @@ function AboutPage() {
 }
 
 function Founders() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const founders = useFounders();
   const [open, setOpen] = useState<number | null>(null);
   const openFounder = open === null ? undefined : founders[open];
-  // "Next" moves along the reading direction: rightwards in English, leftwards in Arabic.
-  const sign = i18n.dir() === "rtl" ? -1 : 1;
-  const scroll = (step: number) =>
-    document
-      .getElementById("founders-track")
-      ?.scrollBy({ left: step * sign * 400, behavior: "smooth" });
+  // "Two perspectives. One purpose." splits after its first sentence.
+  const closingHeading = t("about.closingHeading");
+  const headingSplit = closingHeading.indexOf(". ");
+  const closingLines =
+    headingSplit === -1
+      ? [closingHeading]
+      : [closingHeading.slice(0, headingSplit + 1), closingHeading.slice(headingSplit + 2)];
+  const closingBody = t("about.closingBody", { returnObjects: true });
   return (
     <Section>
-      <div className="flex items-center justify-between gap-6">
-        <SectionLabel as="h2">{t("about.coFounders")}</SectionLabel>
-        <div className="flex gap-3">
-          {[
-            { step: -1, Icon: ChevronLeft, label: t("about.previousFounder") },
-            { step: 1, Icon: ChevronRight, label: t("about.nextFounder") },
-          ].map(({ step, Icon, label }) => (
-            <button
-              key={step}
-              type="button"
-              aria-label={label}
-              onClick={() => scroll(step)}
-              className="grid size-9 place-items-center rounded-full border border-border bg-card text-primary hover:bg-muted"
-            >
-              <Icon className="size-4 rtl:-scale-x-100" aria-hidden />
-            </button>
-          ))}
-        </div>
-      </div>
-      <div
-        id="founders-track"
-        className="mt-8 grid snap-x snap-mandatory auto-cols-[minmax(300px,1fr)] grid-flow-col gap-6 overflow-x-auto pb-2 lg:auto-cols-[calc(50%-12px)]"
-      >
+      <SectionLabel as="h2">{t("about.coFounders")}</SectionLabel>
+      {/* One founder per row, photo and text swapping sides each time, with a navy rule between
+          them, as in the client's design. */}
+      <div className="mt-8 divide-y divide-primary">
         {founders.map((f, i) => (
           <article
             key={f.name}
-            className="group grid snap-start overflow-hidden bg-card shadow-sm transition duration-300 ease-out focus-within:-translate-y-1 focus-within:shadow-xl hover:-translate-y-1 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:grid-cols-[0.8fr_1fr]"
+            className="group grid items-center gap-6 py-8 first:pt-0 sm:gap-10 md:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] md:even:grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)]"
           >
-            {/* Subtle reveal on hover or focus: the photo eases in and the credential slides up over it. */}
-            <div className="relative overflow-hidden">
+            <div
+              className={cn(
+                "overflow-hidden rounded-2xl shadow-[0_20px_40px_-28px] shadow-primary/60",
+                i % 2 === 1 && "md:order-2",
+              )}
+            >
               <img
                 src={FOUNDER_PHOTOS[i] ?? advisersImage}
                 alt={
@@ -174,32 +168,28 @@ function Founders() {
                 width={1408}
                 height={1008}
                 loading="lazy"
-                className="h-full min-h-56 w-full object-cover object-top transition-transform duration-700 ease-out group-focus-within:scale-105 group-hover:scale-105 motion-reduce:transition-none"
+                className="aspect-[8/7] w-full object-cover object-top transition-transform duration-700 ease-out group-focus-within:scale-105 group-hover:scale-105 motion-reduce:transition-none"
               />
-              <div
-                className="absolute inset-x-0 bottom-0 translate-y-full bg-linear-to-t from-hero/90 via-hero/70 to-transparent px-4 pt-10 pb-4 opacity-0 transition duration-500 ease-out group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none"
-                aria-hidden
-              >
-                <p className="text-xs leading-snug font-medium text-hero-foreground">
-                  {f.credential}
-                </p>
-              </div>
             </div>
-            <div className="p-5">
-              <h3 className="font-serif text-lg font-bold text-primary">{f.name}</h3>
-              <p className="mt-1 text-[0.65rem] font-semibold tracking-[0.2em] text-primary uppercase">
+            <div>
+              <h3 className="font-serif text-[clamp(1.6rem,2.6vw,2.4rem)] leading-tight font-bold text-primary">
+                {f.name}
+              </h3>
+              <p className="mt-2 text-sm font-semibold tracking-[0.2em] text-primary uppercase">
                 {f.title}
               </p>
-              <p className="mt-3 text-xs text-muted-foreground">{f.credential}</p>
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{f.summary}</p>
+              <p className="mt-3 text-base text-foreground/80 sm:text-lg">{f.credential}</p>
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-foreground/80 sm:text-lg">
+                {f.summary}
+              </p>
               <button
                 type="button"
                 onClick={() => setOpen(i)}
-                className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-primary hover:underline sm:text-lg"
               >
                 {t("about.readBio")}
                 <ArrowRight
-                  className="size-3.5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+                  className="size-5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
                   aria-hidden
                 />
               </button>
@@ -208,15 +198,35 @@ function Founders() {
         ))}
       </div>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:items-start">
-        <h3 className={cn("text-[clamp(1.6rem,2.6vw,2.2rem)]", HEADING)}>
-          {t("about.closingHeading")}
-        </h3>
-        <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-          {t("about.closingBody", { returnObjects: true }).map((p) => (
-            <p key={p.slice(0, 30)}>{p}</p>
+      {/* Closing: the heading's two sentences on their own lines (the second heavier), the first
+          paragraph as body copy, and the second as a pull quote, as in the client's design. */}
+      <div className="mt-16">
+        <h3 className="font-serif text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.08] tracking-[-0.02em] text-primary">
+          {closingLines.map((line, i) => (
+            <span key={line} className={cn("block", i === 0 ? "font-semibold" : "font-bold")}>
+              {line}
+            </span>
           ))}
-        </div>
+        </h3>
+        {closingBody[0] && (
+          <p className="mt-8 max-w-5xl text-base leading-relaxed text-foreground/80 sm:text-lg">
+            {closingBody[0]}
+          </p>
+        )}
+        {closingBody.slice(1).map((p) => (
+          <blockquote
+            key={p.slice(0, 30)}
+            className="mt-10 grid grid-cols-[auto_1fr] gap-5 border-s-4 border-primary bg-tint/70 px-6 py-7 sm:gap-10 sm:px-10"
+          >
+            <span
+              aria-hidden
+              className="font-serif text-7xl leading-[0.8] font-bold text-primary/15 sm:text-8xl"
+            >
+              &ldquo;
+            </span>
+            <p className="text-base leading-relaxed text-foreground/85 sm:text-xl">{p}</p>
+          </blockquote>
+        ))}
       </div>
 
       {/* Full bio opens in a dialog so the cards keep a fixed height. */}

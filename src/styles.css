@@ -45,6 +45,7 @@
   --color-brand-secondary: var(--theme-secondary);
   --color-brand-secondary-foreground: var(--theme-secondary-foreground);
   --color-brand-indigo: var(--theme-indigo);
+  --color-accent-on-dark: var(--theme-accent-on-dark);
   --color-brand-indigo-foreground: var(--theme-indigo-foreground);
   --color-brand-gold: var(--theme-gold);
   --color-rating: var(--theme-rating);
@@ -197,6 +198,27 @@
   }
   50% {
     box-shadow: 0 0 0 10px color-mix(in oklab, var(--theme-primary) 0%, transparent);
+  }
+}
+
+/* Slow bob for the 3D tile in the home FAQ panel. */
+@keyframes wp-float {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(14deg) rotateY(-18deg);
+  }
+  50% {
+    transform: translateY(-12px) rotateX(10deg) rotateY(-10deg);
+  }
+}
+
+.wp-float {
+  animation: wp-float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-float {
+    animation: none;
   }
 }
 

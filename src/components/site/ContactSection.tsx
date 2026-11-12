@@ -20,6 +20,7 @@ export function ContactSection({
 }) {
   const { t } = useTranslation();
   const value = compact ? "text-[0.95rem]" : "text-lg";
+  const HeadingTag = asPageHeading ? "h1" : "h2";
   return (
     <Section
       id="contact-form"
@@ -42,29 +43,14 @@ export function ContactSection({
         )}
       >
         <div>
-          {asPageHeading ? (
-            // The contact page leads with "Let's Talk" as its large title, as the client asked.
-            <>
-              <h1 className="font-serif text-[clamp(2.4rem,5vw,4rem)] leading-[1.02] font-bold tracking-[-0.02em] text-primary">
-                {t("contact.label")}
-              </h1>
-              <p className="mt-3 font-serif text-[clamp(1.25rem,2vw,1.6rem)] leading-snug font-semibold text-primary">
-                {t("contact.heading")} <span className="block">{t("contact.headingAccent")}</span>
-              </p>
-            </>
-          ) : (
-            <>
-              <p className="label-slash mb-3">{t("contact.label")}</p>
-              <h2
-                className={cn(
-                  "font-serif leading-[1.04] font-bold tracking-[-0.02em] text-primary",
-                  compact ? "text-[clamp(2rem,4vw,3.25rem)]" : "text-[clamp(2.4rem,5vw,4.25rem)]",
-                )}
-              >
-                {t("contact.heading")} <span className="block">{t("contact.headingAccent")}</span>
-              </h2>
-            </>
-          )}
+          {/* "Let's Talk" leads as the large title everywhere, as the client asked; it is the page's
+              h1 on the contact page and a section h2 elsewhere. */}
+          <HeadingTag className="font-serif text-[clamp(2.4rem,5vw,4rem)] leading-[1.02] font-bold tracking-[-0.02em] text-primary">
+            {t("contact.label")}
+          </HeadingTag>
+          <p className="mt-3 font-serif text-[clamp(1.25rem,2vw,1.6rem)] leading-snug font-semibold text-primary">
+            {t("contact.heading")} <span className="block">{t("contact.headingAccent")}</span>
+          </p>
           <p
             className={cn(
               "max-w-xl leading-relaxed text-foreground/80",

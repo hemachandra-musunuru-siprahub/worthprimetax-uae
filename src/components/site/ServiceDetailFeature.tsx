@@ -2,13 +2,13 @@ import type { Service } from "@/data/services";
 import { useTranslation } from "react-i18next";
 import { useServiceFaqs } from "@/i18n/content";
 import { Container } from "./primitives";
-import { BackdropHero } from "./BackdropHero";
+import { CenteredHero } from "./CenteredHero";
 import { CapabilityShowcase } from "./CapabilityShowcase";
 import { ServiceMarquee } from "./ServiceMarquee";
 import { ServiceFaqs } from "./ServiceFaqs";
 import type { ServiceDetailMedia } from "./serviceDetailMedia";
 
-// Same width as the hero (BackdropHero) so every section lines up with its copy.
+// Wide container so every section below the hero lines up.
 const WIDE = "max-w-[1540px] lg:px-10";
 
 /** Service detail layout: hero with the overview, the capabilities infographic with its call to action, then the FAQs. */
@@ -24,12 +24,13 @@ export function ServiceDetailFeature({
 
   return (
     <>
-      <BackdropHero
-        lines={[[{ text: service.name }]]}
+      <CenteredHero
+        heading={service.name}
         tagline={service.tagline}
         intro={service.overview}
-        image={media.heroBackdrop}
-        showCta={false}
+        ctaLabel={service.cta}
+        cards={service.capabilities.slice(0, 2)}
+        highlights={service.capabilities.slice(2, 5)}
       />
 
       <ServiceMarquee />

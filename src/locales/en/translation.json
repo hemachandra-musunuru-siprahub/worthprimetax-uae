@@ -80,21 +80,26 @@
     "goHome": "Go Home"
   },
   "home": {
-    "heroImageAlt": "Tax advisers reviewing financial documents together",
+    "heroImageAlt": "Dubai skyline with the Burj Khalifa reflected in calm water",
     "hero": {
       "line1": "One partner.",
       "line2a": "Multiple",
       "line2b": "financial needs.",
       "line3a": "Connected",
       "line3b": "solutions.",
-      "intro": "Business does not stand still. Neither do its responsibilities. Tax regulations evolve. Businesses grow. New opportunities emerge. And with every stage of that journey comes a new set of financial and compliance considerations.",
+      "lead": "Business does not stand still. Neither do its responsibilities.",
+      "intro": "Tax regulations evolve. Businesses grow. New opportunities emerge. And with every stage of that journey comes a new set of financial and compliance considerations.",
       "more1": "Since 2018, we have been supporting businesses, entrepreneurs and individuals across Dubai and the UAE with comprehensive, practical and reliable solutions across Tax, Accounting, Audit, PRO / Visa and U.S. Expat Tax Services.",
       "more2": "From UAE Corporate Tax and VAT to U.S. tax filing, bookkeeping, payroll, company formation and IRS compliance, we bring the right expertise together under one trusted relationship—helping you keep your affairs in order, compliant and well-positioned for what comes next.",
       "highlight": "At WorthPrime Tax, we turn financial complexity into confident decisions."
     },
     "whatNext": {
       "heading": "Your business deserves more than compliance. It deserves clarity.",
-      "imageAlt": "Two WorthPrime Tax advisers reviewing financial documents together",
+      "eyebrow": "WorthPrime Tax UAE",
+      "title1": "Clarity for your business.",
+      "title2": "Confidence for what’s next.",
+      "imageAlt": "A WorthPrime Tax adviser walking a client through financial reports in a Dubai office",
+      "pillars": ["Business setup", "Financial operations", "Tax compliance"],
       "body": "WorthPrime equips businesses to launch new companies, manage established operations, expand their reach and stay ahead of UAE and U.S. tax obligations.",
       "role": "Our role is to navigate the intricacies while leaving room for bigger priorities.",
       "band": "Talk to WorthPrime Tax today and discover a smarter way to manage your tax and accounting requirements."
@@ -140,7 +145,8 @@
     "heading": "What Our Clients Say",
     "subheading": "Trusted by Businesses. Valued by Clients.",
     "intro": "At WorthPrime Tax, our greatest measure of success is the confidence our clients place in us. From entrepreneurs and SMEs to established businesses and individuals, we are proud to be part of our clients’ financial and business journeys.",
-    "tagline": "Real businesses. Real relationships. Reliable support."
+    "tagline": "Real businesses. Real relationships. Reliable support.",
+    "videoLabel": "WorthPrime Tax client video"
   },
   "faqGroups": {
     "setup": "Corporate Setup & Restructuring",
@@ -194,7 +200,7 @@
     }
   },
   "about": {
-    "heroImageAlt": "WorthPrime logo on a marble office wall",
+    "heroImageAlt": "Bright Dubai meeting room with a marble table and a view of the Burj Khalifa",
     "storyLabel": "How We Started?",
     "storyBody": "Behind every enduring enterprise lies a confluence of sound structure, considered decisions and discerning professional counsel. At WorthPrime Tax, this perspective is shaped by the complementary expertise of its co-founders, bringing together extensive experience across accounting, taxation, audit, payroll, legal and compliance services spanning the UAE, U.S. and India.",
     "coFounders": "Co-Founders",

@@ -9,11 +9,10 @@ import { LINKS } from "@/data/site";
 import { Reveal, Section } from "@/components/site/primitives";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { SERVICE_GRID } from "@/components/site/serviceGrid";
-import { BackdropHero } from "@/components/site/BackdropHero";
+import { CenteredHero } from "@/components/site/CenteredHero";
 // import { CtaBand } from "@/components/site/CtaBand";
 import { ServiceMarquee } from "@/components/site/ServiceMarquee";
 import { cn } from "@/lib/utils";
-import heroBackdrop from "@/assets/service-pages/hero-backdrop.webp";
 
 export const Route = createFileRoute("/services/")({
   head: ({ match }) => pageHead(match.context.lng, "services", "/services"),
@@ -29,10 +28,10 @@ function ServicesPage() {
 
   return (
     <>
-      <BackdropHero
-        lines={[[{ text: t("servicesPage.heading") }]]}
+      <CenteredHero
+        heading={t("servicesPage.heading")}
         intro={t("servicesPage.intro")}
-        image={heroBackdrop}
+        ctaLabel={t("common.requestQuote")}
       />
 
       <ServiceMarquee />
